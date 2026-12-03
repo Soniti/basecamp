@@ -32,7 +32,7 @@ self.addEventListener("push", function (event) {
     body: n.body || "Something new for you in Base Camp.",
     icon: "/icons/icon-192.png",
     badge: "/icons/badge-96.png",
-    tag: n.tag || "bc",
+    tag: n.tag || "bc-" + Date.now() + "-" + Math.random().toString(36).slice(2),
     renotify: true,
     requireInteraction: !!bc.urgent,
     silent: false,
