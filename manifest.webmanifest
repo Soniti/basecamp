@@ -1,0 +1,24 @@
+{
+  "name": "Base Camp",
+  "short_name": "Base Camp",
+  "id": "/",
+  "start_url": "/?app=1#home",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#14100c",
+  "theme_color": "#14100c",
+  "description": "The We Do It Productions staff portal.",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/badge-96.png", "sizes": "96x96", "type": "image/png", "purpose": "monochrome" }
+  ],
+  "shortcuts": [
+    { "name": "Quick add", "short_name": "Quick add", "url": "/?app=1#quick", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Leads", "url": "/?app=1#leads" },
+    { "name": "Calendar", "url": "/?app=1#calendar" },
+    { "name": "My pay and credits", "short_name": "My pay", "url": "/?app=1#mypay" }
+  ]
+}
