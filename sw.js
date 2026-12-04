@@ -6,6 +6,15 @@ self.addEventListener("activate", function (event) {
   event.waitUntil(self.clients.claim());
 });
 
+var VIEWING = {};
+var APPLE = /AppleWebKit/.test(self.navigator.userAgent || "") && !/Chrome\/|Chromium|Android/.test(self.navigator.userAgent || "");
+
+self.addEventListener("message", function (event) {
+  var d = event.data || {};
+  if (d.bc !== "view" || !event.source || !event.source.id) return;
+  VIEWING[event.source.id] = typeof d.ch === "string" ? d.ch : "";
+});
+
 function homeUrl(path) {
   var u;
   try {
@@ -15,6 +24,19 @@ function homeUrl(path) {
   }
   if (u.origin !== self.location.origin) u = new URL("/?app=1#home", self.location.origin);
   return u.href;
+}
+
+function readingNow(thread) {
+  if (!thread || APPLE) return Promise.resolve(false);
+  return self.clients.matchAll({ type: "window", includeUncontrolled: false }).then(function (list) {
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i];
+      if (c.focused && c.visibilityState === "visible" && VIEWING[c.id] === thread) return true;
+    }
+    return false;
+  }).catch(function () {
+    return false;
+  });
 }
 
 self.addEventListener("push", function (event) {
@@ -40,7 +62,10 @@ self.addEventListener("push", function (event) {
     lang: "en-US",
     data: { url: url }
   };
-  event.waitUntil(self.registration.showNotification(title, options));
+  event.waitUntil(readingNow(typeof bc.thread === "string" ? bc.thread : "").then(function (reading) {
+    if (reading) return;
+    return self.registration.showNotification(title, options);
+  }));
 });
 
 function openUrl(url) {
