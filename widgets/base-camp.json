@@ -1,0 +1,240 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "ColumnSet",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            { "type": "TextBlock", "text": "${head}", "weight": "bolder", "color": "warning", "size": "small" }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "auto",
+          "$when": "${feed && badge != ''}",
+          "items": [
+            { "type": "TextBlock", "text": "${badge}", "weight": "bolder", "color": "warning", "size": "small", "horizontalAlignment": "right" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "$when": "${msg}",
+      "selectAction": { "type": "Action.Execute", "verb": "${go}" },
+      "items": [
+        { "type": "TextBlock", "text": "${msg1}", "weight": "bolder", "wrap": true, "maxLines": 3 },
+        { "type": "TextBlock", "text": "${msg2}", "wrap": true, "size": "small", "isSubtle": true, "$when": "${msg2 != ''}" },
+        {
+          "type": "ActionSet",
+          "actions": [
+            { "type": "Action.Execute", "title": "Open Base Camp", "verb": "${go}" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "$when": "${feed}",
+      "items": [
+        { "type": "TextBlock", "text": "${said}", "wrap": true, "size": "small", "color": "accent", "$when": "${hasSaid}" },
+        {
+          "type": "Container",
+          "$when": "${$host.widgetSize == 'small'}",
+          "items": [
+            {
+              "type": "Container",
+              "$when": "${hasTop}",
+              "selectAction": { "type": "Action.Execute", "verb": "${top.go}" },
+              "items": [
+                { "type": "TextBlock", "text": "${top.title}", "weight": "bolder", "wrap": true, "maxLines": 2 },
+                { "type": "TextBlock", "text": "${top.left}", "size": "small", "weight": "bolder", "color": "${top.lc}", "spacing": "none", "$when": "${top.left != ''}" }
+              ]
+            },
+            {
+              "type": "Container",
+              "$data": "${agendaS}",
+              "$when": "${$root.smallAgenda}",
+              "spacing": "none",
+              "selectAction": { "type": "Action.Execute", "verb": "${go}" },
+              "items": [
+                { "type": "TextBlock", "text": "${head}", "size": "small", "weight": "bolder", "color": "warning", "$when": "${head != ''}" },
+                {
+                  "type": "RichTextBlock",
+                  "spacing": "none",
+                  "inlines": [
+                    { "type": "TextRun", "text": "${time}  ", "size": "small", "isSubtle": true },
+                    { "type": "TextRun", "$data": "${runs}", "text": "${t}", "color": "${c}", "weight": "${w}", "size": "small" }
+                  ]
+                }
+              ]
+            },
+            { "type": "TextBlock", "text": "You’re all caught up", "isSubtle": true, "weight": "bolder", "$when": "${smallCaught}" }
+          ]
+        },
+        {
+          "type": "Container",
+          "$when": "${$host.widgetSize != 'small'}",
+          "items": [
+            { "type": "TextBlock", "text": "FOR YOU", "size": "small", "weight": "bolder", "isSubtle": true, "spacing": "small" },
+            {
+              "type": "Container",
+              "$data": "${needsL}",
+              "$when": "${$host.widgetSize != 'medium'}",
+              "spacing": "small",
+              "selectAction": { "type": "Action.Execute", "verb": "${go}" },
+              "items": [
+                { "type": "TextBlock", "text": "${title}", "weight": "bolder", "wrap": true, "maxLines": 2 },
+                {
+                  "type": "RichTextBlock",
+                  "spacing": "none",
+                  "inlines": [
+                    { "type": "TextRun", "text": "${sub}", "size": "small", "isSubtle": true },
+                    { "type": "TextRun", "$when": "${left != ''}", "text": "  ${left}", "size": "small", "weight": "bolder", "color": "${lc}" }
+                  ]
+                },
+                {
+                  "type": "ActionSet",
+                  "$when": "${hasActs}",
+                  "spacing": "small",
+                  "actions": [
+                    { "type": "Action.Execute", "$data": "${acts}", "title": "${title}", "verb": "${verb}" }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Container",
+              "$data": "${needsM}",
+              "$when": "${$host.widgetSize == 'medium'}",
+              "spacing": "small",
+              "selectAction": { "type": "Action.Execute", "verb": "${go}" },
+              "items": [
+                { "type": "TextBlock", "text": "${title}", "weight": "bolder", "wrap": true, "maxLines": 2 },
+                {
+                  "type": "RichTextBlock",
+                  "spacing": "none",
+                  "inlines": [
+                    { "type": "TextRun", "text": "${sub}", "size": "small", "isSubtle": true },
+                    { "type": "TextRun", "$when": "${left != ''}", "text": "  ${left}", "size": "small", "weight": "bolder", "color": "${lc}" }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Container",
+              "$when": "${caught}",
+              "spacing": "small",
+              "selectAction": { "type": "Action.Execute", "verb": "quick" },
+              "items": [
+                { "type": "TextBlock", "text": "You’re all caught up", "weight": "bolder", "isSubtle": true },
+                { "type": "TextBlock", "text": "Got something? Add it", "size": "small", "weight": "bolder", "color": "warning", "spacing": "none" }
+              ]
+            },
+            { "type": "TextBlock", "text": "TODAY AND NEXT", "size": "small", "weight": "bolder", "isSubtle": true, "spacing": "medium" },
+            {
+              "type": "Container",
+              "$data": "${agendaL}",
+              "$when": "${$host.widgetSize != 'medium'}",
+              "spacing": "none",
+              "selectAction": { "type": "Action.Execute", "verb": "${go}" },
+              "items": [
+                { "type": "TextBlock", "text": "${head}", "size": "small", "weight": "bolder", "color": "warning", "spacing": "small", "$when": "${head != ''}" },
+                {
+                  "type": "ColumnSet",
+                  "spacing": "none",
+                  "columns": [
+                    { "type": "Column", "width": "70px", "items": [ { "type": "TextBlock", "text": "${time}", "size": "small", "isSubtle": true, "wrap": true } ] },
+                    { "type": "Column", "width": "stretch", "items": [ { "type": "RichTextBlock", "inlines": [ { "type": "TextRun", "$data": "${runs}", "text": "${t}", "color": "${c}", "weight": "${w}", "size": "small" } ] } ] }
+                  ]
+                }
+              ]
+            },
+            { "type": "TextBlock", "text": "${moreL}", "size": "small", "weight": "bolder", "isSubtle": true, "spacing": "none", "$when": "${moreL != '' && $host.widgetSize != 'medium'}" },
+            {
+              "type": "Container",
+              "$data": "${agendaM}",
+              "$when": "${$host.widgetSize == 'medium'}",
+              "spacing": "none",
+              "selectAction": { "type": "Action.Execute", "verb": "${go}" },
+              "items": [
+                { "type": "TextBlock", "text": "${head}", "size": "small", "weight": "bolder", "color": "warning", "spacing": "small", "$when": "${head != ''}" },
+                {
+                  "type": "ColumnSet",
+                  "spacing": "none",
+                  "columns": [
+                    { "type": "Column", "width": "70px", "items": [ { "type": "TextBlock", "text": "${time}", "size": "small", "isSubtle": true, "wrap": true } ] },
+                    { "type": "Column", "width": "stretch", "items": [ { "type": "RichTextBlock", "inlines": [ { "type": "TextRun", "$data": "${runs}", "text": "${t}", "color": "${c}", "weight": "${w}", "size": "small" } ] } ] }
+                  ]
+                }
+              ]
+            },
+            { "type": "TextBlock", "text": "${moreM}", "size": "small", "weight": "bolder", "isSubtle": true, "spacing": "none", "$when": "${moreM != '' && $host.widgetSize == 'medium'}" },
+            { "type": "TextBlock", "text": "Nothing on the calendar yet", "size": "small", "isSubtle": true, "$when": "${noAgenda}" },
+            {
+              "type": "Container",
+              "$when": "${$host.widgetSize != 'medium'}",
+              "spacing": "medium",
+              "items": [
+                { "type": "TextBlock", "text": "TEAM TODAY", "size": "small", "weight": "bolder", "isSubtle": true },
+                {
+                  "type": "RichTextBlock",
+                  "$when": "${hasTeam}",
+                  "spacing": "small",
+                  "inlines": [
+                    { "type": "TextRun", "$data": "${team}", "text": "${t}", "color": "${c}", "weight": "${w}", "size": "small" }
+                  ]
+                },
+                { "type": "TextBlock", "text": "Everyone’s day shows here as it’s shared", "size": "small", "isSubtle": true, "wrap": true, "$when": "${noTeam}" }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ColumnSet",
+          "spacing": "medium",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "stretch",
+              "selectAction": { "type": "Action.Execute", "verb": "go:calendar" },
+              "items": [
+                { "type": "TextBlock", "text": "${status}", "weight": "bolder", "size": "small", "color": "${statusColor}", "wrap": true }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "auto",
+              "$when": "${updated != '' && $host.widgetSize != 'small'}",
+              "items": [
+                { "type": "TextBlock", "text": "${updated}", "size": "small", "isSubtle": true, "horizontalAlignment": "right" }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ActionSet",
+          "$when": "${hasStatusActs && $host.widgetSize != 'small' && $host.widgetSize != 'medium'}",
+          "spacing": "small",
+          "actions": [
+            { "type": "Action.Execute", "$data": "${statusActs}", "title": "${title}", "verb": "${verb}" }
+          ]
+        },
+        {
+          "type": "ActionSet",
+          "$when": "${$host.widgetSize != 'small'}",
+          "spacing": "small",
+          "actions": [
+            { "type": "Action.Execute", "title": "+ Quick add", "verb": "quick" },
+            { "type": "Action.Execute", "title": "Open Base Camp", "verb": "open" }
+          ]
+        }
+      ]
+    }
+  ]
+}

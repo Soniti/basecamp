@@ -1,0 +1,9 @@
+{
+  "mode": "msg",
+  "feed": false,
+  "msg": true,
+  "head": "BASE CAMP",
+  "msg1": "Connect this computer to Base Camp",
+  "msg2": "In Edge, open Base Camp, go to Team › Add to your phone and click Connect this computer.",
+  "go": "go:phone"
+}
